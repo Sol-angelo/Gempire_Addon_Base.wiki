@@ -113,12 +113,11 @@ ICraftingAbility has 2 methods that you are required to add to your ability clas
 ### Effect Abilities
 Effect abilities apply an effect to entities in an area, for example, Luck. To create an effect ability, implement IEffectAbility.
 
-IEffectAbility has 5 methods that you are required to add to your ability class, these are:
-`effect()`, if the ability only applies one effect, the effect the ability applies.
-`applicableEntities()`
+IEffectAbility has 4 methods that you are required to add to your ability class, these are:
+`effect()`, if the ability only applies one effect, the effect the ability applies, otherwise returns null.
+`applicableEntities()`, determines what entities the effect is applied to, for example: `return new Class[]{Player.class};`
 `hasMultipleEffects()`, determines if the ability applies more than one effect.
-`effects()`, if the ability applies more than one effect, the effects the ability applies.
-`isEntityApplicable`
+`effects()`, if the ability applies more than one effect, the effects the ability applies, otherwise returns null.
 
 ### Emotional Abilities
 Emotional abilities determine what happens when a gem has an emotional outburst, for example, Pyrokinesis. To create an emotional ability, implement IEmotionalAbility.
