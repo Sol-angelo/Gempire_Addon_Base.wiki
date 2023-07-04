@@ -87,13 +87,21 @@ The `HasSkinColorVariant()` method should be set to true if your gem is an Entit
 ## Gem Items
 
 ## Abilities
+All abilities have certain objects and methods that are always there, such as `holder` (the gem that holds the ability), however, different types of abilities have different objects and methods.
 There are currently 11 ability types in gempire, each for a different purpose, when making an ability, you can implement one or more different ability type depending on what your ability does.
 
 ### Area Abilities
 Area abilities allow you to run methods for entities nearby, for example, Stern. To create an area ability, implement IAreaAbility.
 
+IAreaAbility has 1 method that you are required to add to your ability class, this is:
+`AOeffect()`, determines what happens to nearby entities.
+
 ### Attribute Abilities
 Attribute abilities allow you to edit a gem's typical attributes, such as speed, or attack damage, for example, Beefcake. To create an attribute ability, implement IAttributeAbility.
+
+IAttributeAbility has 2 methods that you are required to add to your ability class, these are:
+`attribute()`, the attribute your ability changes.
+`baseValue()`, the amount it changes the attribute by.
 
 ### Crafting Abilities
 Crafting abilities allow you to give a gem an item, and they will transform it into a new one, for example, Designer. To create a crafting ability, implement ICraftingAbility.
@@ -105,26 +113,49 @@ ICraftingAbility has 2 methods that you are required to add to your ability clas
 ### Effect Abilities
 Effect abilities apply an effect to entities in an area, for example, Luck. To create an effect ability, implement IEffectAbility.
 
+IEffectAbility has 5 methods that you are required to add to your ability class, these are:
+`effect()`, if the ability only applies one effect, the effect the ability applies.
+`applicableEntities()`
+`hasMultipleEffects()`, determines if the ability applies more than one effect.
+`effects()`, if the ability applies more than one effect, the effects the ability applies.
+`isEntityApplicable`
+
 ### Emotional Abilities
 Emotional abilities determine what happens when a gem has an emotional outburst, for example, Pyrokinesis. To create an emotional ability, implement IEmotionalAbility.
+
+IEmotionalAbility has 1 method that you are required to add to your ability class, this is:
+`outburst()`, determines what happens upon an outburst.
 
 ### Idle Abilities
 Idle abilities are run constantly, for example, Torch Bearer. To create an idle ability, implement IIdleAbility.
 
+IIdleAbility has 1 method that you are required to add to your ability class, this is:
+`execute()`, determines when the ability is run and what happens.
+
 ### Melee Abilities
 Melee abilities run a method when a gem attacks an entity, for example, Lootmaster. To create a melee ability, implement IMeleeAbility.
+
+IMeleeAbility has 1 method that you are required to add to your ability class, this is:
+`fight()`, determines what happens when the gem attacks an entity.
 
 ### Ranged Abilities
 Ranged abilities run a method when a gem fires a projectile at an entity, for example, Archer. To create a ranged ability, implement IRangedAbility.
 
+IRangedAbility has 1 method that you are required to add to your ability class, this is:
+`attack()`, determines what happens when the gem attacks an entity.
+
 ### Target Abilities
 Target Abilities summon blocks occasionally, for example, Cryokinesis. To create a target ability, implement ITargetAbility.
 
+ITargetAbility has 2 methods that you are required to add to your ability class, these are:
+`blockToSummon()`, this takes in the blockState that is being summoned by your ability.
+`chanceToSummon()`, this determines how often the block is summoned, it is usually effected by the focus of the gem, such as in Cryokinesis: `return this.holder.isFocused() ? 1 : this.holder.focusLevel;`.
+
 ### Task Abilities
-Task abilities add goals to the gem, for example, Gaurd. To create a task ability, implement ITaskAbility.
+Task abilities add goals to the gem, for example, Guard. To create a task ability, implement ITaskAbility.
 
 ITaskAbility has 2 methods that you are required to add to your ability class, these are:
-`goal()`, this is the goal you are adding to the entity
+`goal()`, this is the goal you are adding to the entity.
 `targetTask()`, this determines whether the goal changes what is being attacked, or if it is a normal goal, for example AcidicSaliva returns true, and Guard returns false.
 
 ### Violent Abilities
