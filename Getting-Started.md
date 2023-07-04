@@ -121,9 +121,15 @@ Ranged abilities run a method when a gem fires a projectile at an entity, for ex
 Target Abilities summon blocks occasionally, for example, Cryokinesis. To create a target ability, implement ITargetAbility.
 
 ### Task Abilities
+Task abilities add goals to the gem, for example, Gaurd. To create a task ability, implement ITaskAbility.
 
+ITaskAbility has 2 methods that you are required to add to your ability class, these are:
+`goal()`, this is the goal you are adding to the entity
+`targetTask()`, this determines whether the goal changes what is being attacked, or if it is a normal goal, for example AcidicSaliva returns true, and Guard returns false.
 
 ### Violent Abilities
 Violent abilities are used as a marker to determine utility vs attack abilities. To create a violent ability, implement IViolentAbility.
+
+IViolentAbility has no methods that you are required to add to your ability class.
 
 ## Injection & Cruxes
