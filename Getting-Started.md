@@ -15,6 +15,9 @@ This method is where you set different ai's and their priorities to a gem. The l
 ### Scale
 Typically, the `baseXScale()`, `baseYScale()`, and `baseZScale()` methods should be left as 1, but if you want to distort your model, these should be edited to match.
 
+### Instrument
+the getInsturment() method returns a sound event that is played when a gem is interacted with, for example `return SoundEvents.NOTE_BLOCK_PLING.get()`
+
 ### Markings
 Markings are defined by the `hasMarkings()` method, you can use a number of factors to determine this, for example, the gems skin colour being white, or 0, `return this.getSkinColorVariant() == 0` would set the gem to have markings if its skin colour is white.
 If you wanted your gem to have markings when it was white, or when it was orange, you would use an _or_ (`||`) statement, `return this.getSkinColorVariant() == 0 || this.getSkinColorVariant() == 1`, and it will return true if the skin colour is orange, or it is white.
@@ -80,3 +83,47 @@ The `NameFromColor()` method defines what each gem is called depending on the co
         }`.
 
 The `HasSkinColorVariant()` method should be set to true if your gem is an EntityVaryingGem.
+
+## Gem Items
+
+## Abilities
+There are currently 11 ability types in gempire, each for a different purpose, when making an ability, you can implement one or more different ability type depending on what your ability does.
+
+### Area Abilities
+Area abilities allow you to run methods for entities nearby, for example, Stern. To create an area ability, implement IAreaAbility.
+
+### Attribute Abilities
+Attribute abilities allow you to edit a gem's typical attributes, such as speed, or attack damage, for example, Beefcake. To create an attribute ability, implement IAttributeAbility.
+
+### Crafting Abilities
+Crafting abilities allow you to give a gem an item, and they will transform it into a new one, for example, Designer. To create a crafting ability, implement ICraftingAbility.
+
+ICraftingAbility has 2 methods that you are required to add to your ability class, these are:
+`recipeAmount()`, states the amount of recipes this ability adds to your gem.
+`setup()`, where the input and outputs for each recipe are defined, inputs are added to the `input` list, and outputs are added to the `output` list. The order they are added is what recipe number they are, so the first input added will produce the first output added.
+
+### Effect Abilities
+Effect abilities apply an effect to entities in an area, for example, Luck. To create an effect ability, implement IEffectAbility.
+
+### Emotional Abilities
+Emotional abilities determine what happens when a gem has an emotional outburst, for example, Pyrokinesis. To create an emotional ability, implement IEmotionalAbility.
+
+### Idle Abilities
+Idle abilities are run constantly, for example, Torch Bearer. To create an idle ability, implement IIdleAbility.
+
+### Melee Abilities
+Melee abilities run a method when a gem attacks an entity, for example, Lootmaster. To create a melee ability, implement IMeleeAbility.
+
+### Ranged Abilities
+Ranged abilities run a method when a gem fires a projectile at an entity, for example, Archer. To create a ranged ability, implement IRangedAbility.
+
+### Target Abilities
+Target Abilities summon blocks occasionally, for example, Cryokinesis. To create a target ability, implement ITargetAbility.
+
+### Task Abilities
+
+
+### Violent Abilities
+Violent abilities are used as a marker to determine utility vs attack abilities. To create a violent ability, implement IViolentAbility.
+
+## Injection & Cruxes
