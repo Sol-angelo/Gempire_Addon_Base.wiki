@@ -15,4 +15,4 @@ Typically, the baseXScale(), baseYScale(), and baseZScale() methods should be le
 
 ### Markings
 Markings are defined by the hasMarkings() method, you can use a number of factors to determine this, for example, the gems skin colour being white, or 0, `return this.getSkinColorVariant() == 0` would set the gem to have markings if its skin colour is white.
-If you wanted your gem to have markings when it was white, or when it was orange, you would use an or statement, `||`, `return this.getSkinColorVariant() == 0 || this.getSkinColorVariant() == 1`, so it will return true if the skin colour is orange, or it is white
+If you wanted your gem to have markings when it was white, or when it was orange, you would use an _or_ (`||`) statement, `return this.getSkinColorVariant() == 0 || this.getSkinColorVariant() == 1`, so it will return true if the skin colour is orange, or it is white
