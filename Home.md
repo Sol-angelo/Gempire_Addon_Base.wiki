@@ -1,4 +1,4 @@
-# **Welcome to the Gempire Addon Base wiki! **
+# Welcome to the Gempire Addon Base wiki!
 
 ## **Use this to create your own gempire addons!**
 
