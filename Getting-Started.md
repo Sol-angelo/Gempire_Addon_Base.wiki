@@ -23,3 +23,46 @@ If you wanted your gem to have markings when it was white, or when it was orange
 
 ### Skin
 The `generateSkinVariant()` method is used to define if a gems skin texture should change depending on variables, for example, gem placement, `return this.getGemPlacement() == 11 ? 11 : 0;` will check if the gem placement is 11, and if so, change the skin variant to 11. This can also use or statements for multiple different deciding factors.
+
+### Hair
+
+### Gem Placements
+
+### Outfits & Insignias
+
+### Visor Variant
+
+### Emotional Threshold
+
+### Abilities
+
+### Focus
+Focus is used for a few different types of abilities to determine how often a gem completes a task. `baseFocus` is what is used to determine this, the higher it is, the less focused a gem is, for example, agates have a baseFocus of 1, whereas rubies have a baseFocus of 7
+
+### Hardness
+
+### Exit Hole Size
+
+### Non Varying Gem Specific Methods
+The `getColor()` method is used to determine the color of the shards that drop from a gem when shattered, for example, returning 0 would produce white shards.
+
+### EntityVaryingGem Specific Methods
+The `NeglectedColors()` method defines what colours your gem does not come in, for example, spodumes is `return new int[]{
+                0,2,3,5,6,7,8,9,12,14,15,16,17
+        };` as it only comes in the 4 colours not listed there, 16 and 17 are for prismatic gems.
+
+The `NameFromColor()` method defines what each gem is called depending on the colour, for example, spodumes is 
+`switch(i){
+            case 4:
+                return "triphane";
+            case 10:
+                return "kunzite";
+            case 11:
+                return "blue_spodumene";
+            case 13:
+                return "hiddenite";
+            default:
+                return "spodumene";
+        }`.
+
+The `HasSkinColorVariant()` method should be set to true if your gem is an EntityVaryingGem.
