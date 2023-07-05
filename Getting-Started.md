@@ -4,6 +4,8 @@
 
 A test gem, gem item, and one of each ability type have been made for you with full description on what everything does. There is more information on this wiki for more advanced topics, and a walkthrough of how everything works.
 
+## Setup
+
 ## Gems
 It is important to note that Gems, and their items are different things and are registered separately, this topic will cover the gem entities.
 
@@ -83,6 +85,15 @@ The `NameFromColor()` method defines what each gem is called depending on the co
 The `HasSkinColorVariant()` method should be set to true if your gem is an EntityVaryingGem.
 
 ## Gem Items
+Gem items in gempire require 2 things, a registry, and a model registry. 
+
+### Registry
+The registry of gem items works the same way as normal items, using a deferred registry and a registry object, but instead of a `new Item`, we create a `new ItemGem`, it takes in `new Item.Properties()`, then, it then takes in a String ID, which should be your mod id. This is used to determine what gems are from gempire and which aren't, so that addon gem items work properly.
+
+### Item Models
+Gem item models are structured differently to normal item models. For each gem, 4 different item model classes are made. The normal one, the cracked one, the sludged one, and the perfect one. For these to function properly, you need a `ModItemProperties` class  with an `addCustomItemProperties()` method that is called from the `doSetup()` event in your `ModClientEvents` class. In the `addCustomItemProperties()` method you can use gempire's makeGem() method to register the layers for your item, for example, `makeGem(ModItems.AQUAMARINE_GEM.get());`.
+
+For the actual item models, it is recommended that you copy the item models either made by gempire, or in this repository. For different sludged, cracked, or perfect variants, you can simply point to different textures in those files.
 
 ## Abilities
 All abilities have certain objects and methods that are always there, such as `holder` (the gem that holds the ability), however, different types of abilities have different objects and methods.
