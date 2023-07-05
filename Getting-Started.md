@@ -48,6 +48,8 @@ Then, in the second dependencies section of your `build.gradle`, add this line:
 implementation fg.deobf("blank:{file name}:{file name}.jar")
 where `{file name}` is replaced by the name of the file.
 
+You then need to register gempire as a library for your mod. In IntelliJ, click on File -> Project Structure -> Project Settings -> Libraries, then click on the `+` icon and click `Java`, then select the gempire jar, select all of the modules, then add it. It will be called the file name. Change the name to `Gradle: blank:{file name}:{file name}.jar` where `{file name}` is the name of the file
+
 ### Mods.toml
 The mods.toml file, located in the resources -> META-INF folder, defines a lot about your mod, such as the version, description, logo, and dependencies. To add gempire as a dependency, add this to your mods.toml file.
 `[[dependencies.exampleaddon]]
@@ -137,6 +139,7 @@ The `NameFromColor()` method defines what each gem is called depending on the co
 The `HasSkinColorVariant()` method should be set to true if your gem is an EntityVaryingGem.
 
 ### Registry
+Gems should be registered as normal entities,
 
 ## Gem Items
 Gem items in gempire require 2 things, a registry, and a model registry. 
