@@ -5,6 +5,60 @@
 A test gem, gem item, and one of each ability type have been made for you with full description on what everything does. There is more information on this wiki for more advanced topics, and a walkthrough of how everything works.
 
 ## Setup
+After you have setup a basic gradle workspace, gempire needs to be added as a dependency. There are currently 2 different ways to do this, by, manually adding the jar file, or by having the workspace pull it off curseforge itself. The curseforge method is typically cleaner and easier to do, however, it doesnt work for version that have not been released to curseforge, such as release candidates. 
+Both then require you to add information to the `mods.toml` file.
+
+Due to gempire having dependencies of its own, you then need to add them as dependencies for gempire to run. You should always use the curseforge method for this.
+
+### Curseforge Method
+This method requires two things to be added to the `build.gradle` file, the repository source, and the dependency itself.
+The repository source is `cursemaven`, and is added to the second `repositories` section of the `build.gradle` file. The line that is needed is: `maven {url 'https://www.cursemaven.com'}`.
+The dependency itself pulls from this, and requires 2 lines in the second dependencies section of the `build.gradle` file, after the minecraft dependency. This requires gempires project id, and file id, which are found on curseforge. The project id stays the same between versions and is `427613`, the file id is found in the url of the curseforge page. On the curseforge page, click on the file you want to bring up that versions page, then there should be a number at the end indicating the file id. For example, in the 2.0.2 download link, `https://www.curseforge.com/minecraft/mc-mods/gempire/files/4500339`, `4500339` is the file id. An example of the dependencies added is,
+`compileOnly fg.deobf("curse.maven:gempire-427613:{file id}")`
+`runtimeOnly fg.deobf("curse.maven:gempire-427613:{file id}")`
+where {file id} is replaced by the file id.
+
+For other mods, such as geckolib, patchouli, and jei, add the following lines.
+Repository sources: 
+`maven { url 'https://maven.blamejared.com' }`
+`maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }`
+`maven {`
+        `// location of the maven that hosts JEI files`
+        `name = "Progwml6 maven"`
+        `url = "https://dvs1.progwml6.com/files/maven/"`
+    `}`
+    `maven {`
+        `// location of a maven mirror for JEI files, as a fallback`
+        `name = "ModMaven"`
+        `url = "https://modmaven.dev"`
+    `}`
+
+Dependencies
+These should be added under the gempire dependency, the versions are the version names listed on curseforge.
+`runtimeOnly(fg.deobf("mezz.jei:jei-1.19.4-forge:13.1.0.15"))`
+`compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.19.4-79-FORGE:api")`
+`runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:1.19.4-79-FORGE")`
+`implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.4:4.2')`
+
+### Manual Method
+For the manual method, you still need to define a repository source and a dependency.
+First, create a folder named repositories in your project, directly under the project folder, not in somewhere like `src`, `gradle`, etc. Then place the jar file in that folder.
+After that, add this line to the second repositories section in your `build.gradle`:
+`flatDir { dirs 'repositories' }`
+this defines the repositories folder as a place your mod can search for dependencies.
+Then, in the second dependencies section of your `build.gradle`, add this line:
+implementation fg.deobf("blank:{file name}:{file name}.jar")
+where `{file name}` is replaced by the name of the file.
+
+### Mods.toml
+The mods.toml file, located in the resources -> META-INF folder, defines a lot about your mod, such as the version, description, logo, and dependencies. To add gempire as a dependency, add this to your mods.toml file.
+`[[dependencies.exampleaddon]]
+modId="gempire"
+mandatory=true
+versionRange="[1.19,)"
+ordering="AFTER"
+side="BOTH"`,
+where exampleaddon is your modid.
 
 ## Gems
 It is important to note that Gems, and their items are different things and are registered separately, this topic will cover the gem entities.
