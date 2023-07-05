@@ -138,7 +138,7 @@ The `NameFromColor()` method defines what each gem is called depending on the co
 The `HasSkinColorVariant()` method should be set to true if your gem is an EntityVaryingGem.
 
 ### Registry
-Gems should be registered as normal entities,
+Gems should be registered as normal entities, and then, in a new method in your `ModEntities` class, `setAddonGems()`, add `AddonHandler.ENTITY_ADDON_ENTITY_REGISTRIES.put("test", EntityTest.class);` and `AddonHandler.ADDON_ENTITY_REGISTRIES.put("test", EntityTest.class);` for each gem, where `"test"` is the gems name, and `EntityTest.class` is the gems class.
 
 ## Gem Items
 Gem items in gempire require 2 things, a registry, and a model registry. 
