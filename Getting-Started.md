@@ -47,7 +47,7 @@ this defines the repositories folder as a place your mod can search for dependen
 Then, in the second dependencies section of your `build.gradle`, add this line:
 implementation fg.deobf("blank:{file name}:{file name}.jar")
 where `{file name}` is replaced by the name of the file.
-You then need to register gempire as a library for your mod. In IntelliJ, click on File -> Project Structure -> Project Settings -> Libraries, then click on the `+` icon and click `Java`, then select the gempire jar, select all of the modules, then add it. It will be called the file name. Change the name to `Gradle: blank:{file name}:{file name}.jar` where `{file name}` is the name of the file. Click Apply, then Ok, and refresh gradle.
+You then need to register gempire as a library for your mod. In IntelliJ, click on `File -> Project Structure -> Project Settings -> Libraries`, then click on the `+` icon and click `Java`, then select the gempire jar, select all of the modules, then add it. It will be called the file name. Change the name to `Gradle: blank:{file name}:{file name}.jar` where `{file name}` is the name of the file. Click Apply, then Ok, and refresh gradle.
 
 ### Mods.toml
 The mods.toml file, located in the resources -> META-INF folder, defines a lot about your mod, such as the version, description, logo, and dependencies. To add gempire as a dependency, add this to your mods.toml file.
