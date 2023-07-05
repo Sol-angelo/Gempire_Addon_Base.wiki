@@ -84,6 +84,8 @@ The `NameFromColor()` method defines what each gem is called depending on the co
 
 The `HasSkinColorVariant()` method should be set to true if your gem is an EntityVaryingGem.
 
+### Registry
+
 ## Gem Items
 Gem items in gempire require 2 things, a registry, and a model registry. 
 
