@@ -22,7 +22,7 @@ For other mods, such as geckolib, patchouli, and jei, add the following lines.
 Repository sources: 
 `maven { url 'https://maven.blamejared.com' }`, 
 `maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }`, 
-`maven {`
+`maven {
         name = "Progwml6 maven"
         url = "https://dvs1.progwml6.com/files/maven/"
     }`, 
