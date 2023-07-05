@@ -20,25 +20,23 @@ where {file id} is replaced by the file id.
 
 For other mods, such as geckolib, patchouli, and jei, add the following lines.
 Repository sources: 
-`maven { url 'https://maven.blamejared.com' }`
-`maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }`
+`maven { url 'https://maven.blamejared.com' }`, 
+`maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }`, 
 `maven {`
-        `// location of the maven that hosts JEI files`
-        `name = "Progwml6 maven"`
-        `url = "https://dvs1.progwml6.com/files/maven/"`
-    `}`
-    `maven {`
-        `// location of a maven mirror for JEI files, as a fallback`
-        `name = "ModMaven"`
-        `url = "https://modmaven.dev"`
-    `}`
+        name = "Progwml6 maven"
+        url = "https://dvs1.progwml6.com/files/maven/"
+    }`, 
+    `maven {
+        name = "ModMaven"
+        url = "https://modmaven.dev"
+    }`
 
 Dependencies
 These should be added under the gempire dependency, the versions are the version names listed on curseforge.
-`runtimeOnly(fg.deobf("mezz.jei:jei-1.19.4-forge:13.1.0.15"))`
-`compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.19.4-79-FORGE:api")`
-`runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:1.19.4-79-FORGE")`
-`implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.4:4.2')`
+`runtimeOnly(fg.deobf("mezz.jei:jei-1.19.4-forge:13.1.0.15"))`, 
+`compileOnly fg.deobf("vazkii.patchouli:Patchouli:1.19.4-79-FORGE:api")`, 
+`runtimeOnly fg.deobf("vazkii.patchouli:Patchouli:1.19.4-79-FORGE")`, 
+`implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.19.4:4.2')`, 
 
 ### Manual Method
 For the manual method, you still need to define a repository source and a dependency.
