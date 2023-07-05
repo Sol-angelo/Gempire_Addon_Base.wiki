@@ -172,3 +172,17 @@ Violent abilities are used as a marker to determine utility vs attack abilities.
 IViolentAbility has no methods that you are required to add to your ability class.
 
 ## Injection & Cruxes
+There are two things that need to be registered for your gem to be injectable, the cruxes, and the lists.
+
+### Cruxes
+For each gem, you need to create a new `GemConditions` method that returns the cruxes for your gem. `return new GemConditions(gemCruxes, essences, primer, gemTemperatureMin, gemTemperatureMax, rarity);`. All of these are defined in the method, for example, `float gemTemperatureMin = 0.7f;
+        float gemTemperatureMax = 2f;
+        Item primer = Items.BLAZE_ROD;
+        String essences = "yellow-white";`, is what jasper uses to define its primer, essences, and temperature. Then to add block cruxes, you create an ArrayList of cruxes, `ArrayList<Crux> gemCruxes = new ArrayList<>();`, and add new cruxes to it.
+
+Each crux takes in a block, a weight, a type, and a min and max temperature. the weight, is how effective the crux is at making that specific gem, the higher it is, the more likely that gem is to be injected. However it is recommended you keep between 1 and 16, where 1 is the weight of stone. The type, is a value determined in the `CruxType` enum, currently, these are not used anywhere else, as they currently don't have any planned uses. There are 4 different types, `MINERAL`, which is for things like ores, `ORGANIC`, which is for things like logs, `INORGANIC`, which is for things like magma blocks, ice, or stone, and `OTHER`, which is for anything that doesn't fit in any other categories, such as things like bookshelves. The min and max temperature should just use `gemTemperatureMin`, and `gemTemperatureMax`.
+
+These cruxes are then put in a method in `ModEntities` called `registerCruxes()` that is called from the `setup()` event in your addons main class. Each set of gem conditions and a string are put into a hashmap called `CRUXTOGEM`, for example, `ModEntities.CRUXTOGEM.put("ruby", ModCruxes.RUBY_CONDITIONS());`, make sure you are adding it to gempire's `CRUXTOGEM` and not one you made in your `ModEntities` class
+
+### Lists
+The lists are what determine what dimensions, and tiers, a gem requires to be injected. The lists are also defined in the `registerCruxes()` method, where strings (the name) are added to ArrayLists. There are 6 different ArrayLists currently in gempire. `POSSIBLE_GEMS_TIER_1`, `POSSIBLE_GEMS_TIER_2`, `NETHER_POSSIBLE_GEMS_TIER_1`, `NETHER_POSSIBLE_GEMS_TIER_2`, `END_POSSIBLE_GEMS_TIER_1`, and `END_POSSIBLE_GEMS_TIER_2`. The `POSSIBLE_GEMS_TIER_1`, and `POSSIBLE_GEMS_TIER_2` lists define what gems can be created in any dimension other than the nether and end. To add your gems to these lists, `GemFormation.POSSIBLE_GEMS_TIER_1.add("ruby");` for example.
