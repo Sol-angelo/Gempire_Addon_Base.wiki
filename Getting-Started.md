@@ -117,7 +117,7 @@ Hardness is the amount of extra damage required to crack or shatter a gem, for e
 the `exitHoleSize()` method defines how many blocks tall the gem's exit hole should be, if a gem can not be injected, return 0;
 
 ### Wings
-A few things have to be added for your gem to have wings. Your gem will need a WingLayer in their renderer, as well as a few other methods, for example, `hasWings()`, should return true. The `requiresHydrationToFly()` method indicates whether your gem should lose its wings in the nether.
+A few things have to be added for your gem to have wings. Your gem will need a WingLayer in their renderer, as well as a few other methods, for example, `hasWings()`, should return true. The `requiresHydrationToFly()` method indicates whether your gem should lose its wings in the nether. `generateWingVariant()` should also be overriden and used the same way as `generateHairVariant()`, or `generateOutfitVariant()`. Your gem will now need to have a wing palette, (named `wing.png`), and different wing textures for each variant. 
 
 ### Non Varying Gem Specific Methods
 The `getColor()` method is used to determine the color of the shards that drop from a gem when shattered, for example, returning 0 would produce white shards.
