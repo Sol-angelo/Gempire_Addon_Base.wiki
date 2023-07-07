@@ -98,9 +98,12 @@ The `isEmotional()` method determines whether a gem will have outbursts.
 Actual abilities will be discussed further down.
 There are two lists within a gem, the `possibleAbilities()` list and the `definiteAbilities()` list
 
-A gem is guaranteed to have the abilities on `definiteAbilities()` with a predetermined chance of getting each of the `possibleAbilities()`, defined in the Abilities class (the `weight`)
+A gem is guaranteed to have the abilities on `definiteAbilities()` with a predetermined chance of getting each of the `possibleAbilities()`, defined in that Ability's class (the `weight`)
 
-For example, sapphire's `definiteAbilities()`, `return new Abilities[]{Abilities.CRYOKINESIS, Abilities.LUCK};` meaning she will always have cryokinesis and luck. 
+For example, sapphire's `definiteAbilities()`, `ArrayList<Ability> arrayList = new ArrayList<>();
+        arrayList.add(new AbilityCryokinesis());
+        arrayList.add(new AbilityLuck());
+        return arrayList;` meaning she will always have cryokinesis and luck.
 
 Note if a gem doesn't have enough ability slots for definite abilities, it will take however many it can, from the start of the list to the bottom of the list, not randomly.
 
