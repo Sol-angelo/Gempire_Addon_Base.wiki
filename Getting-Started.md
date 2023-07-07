@@ -155,6 +155,8 @@ Gem item models are structured differently to normal item models. For each gem, 
 For the actual item models, it is recommended that you copy the item models either made by gempire, or in this repository. For different sludged, cracked, or perfect variants, you can simply point to different textures in those files.
 
 ## Abilities
+Abilities are created by extending the Ability class. You will then need to pass in two integers into its constructor, the weight and id. It is highly recommended you use a different hundreds unit for your addon so that there wont be any compat issues with other addons. For example, gempires abilities ids are 0-100.
+
 All abilities have certain objects and methods that are always there, such as `holder` (the gem that holds the ability), however, different types of abilities have different objects and methods.
 There are currently 11 ability types in gempire, each for a different purpose, when making an ability, you can implement one or more different ability type depending on what your ability does.
 
