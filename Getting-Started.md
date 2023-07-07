@@ -235,6 +235,9 @@ Violent abilities are used as a marker to determine utility vs attack abilities.
 
 IViolentAbility has no methods that you are required to add to your ability class.
 
+### Registry
+To register an ability, it needs to be added to the `abilities` list, located in ModAbilities. Make a new method that adds your ability to that list (`abilities.add(new AbilityZilch());` for example) and run that method in the `FMLCommonSetupEvent` event in your addon's main class
+
 ## Injection & Cruxes
 There are two things that need to be registered for your gem to be injectable, the cruxes, and the lists.
 
