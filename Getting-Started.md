@@ -68,7 +68,7 @@ To make a gem that comes in multiple colours, extend EntityVaryingGem, otherwise
 This method is where you set different ai's and their priorities to a gem. The lower the priority number is, the more important it is. For example, something with a priority of 1 will overwrite something with a priority of 2 and will run instead.
 
 ### Scale
-Typically, the `baseXScale()`, `baseYScale()`, and `baseZScale()` methods should be left as 1, but if you want to distort your model, these should be edited to match. These are used by a gem to distort the model when it is off-color or perfect.
+Typically, the `baseXScale()`, `baseYScale()`, and `baseZScale()` methods should be left as 1, but if you want to distort your model, these should be edited to match. These are used by a gem to distort the model further when it is off-color or perfect.
 
 ### Instrument
 the getInstrument() method returns a sound event that is played when a gem is interacted with, for example `return SoundEvents.NOTE_BLOCK_PLING.get()`
@@ -85,6 +85,9 @@ The `generateSkinVariant()`, `generateRebelInsigniaVariant()`, `generateHairVari
 Insignia and outfit variants are generally the same number, so in the `generateInsigniaVariant()` method it typically returns the outfit variant, and the `generateRebelInsigniaVariant()` typically returns the rebel outfit variant.
 
 The `generateInsigniaColor()`, and `generateOutfitColor()` methods are used to determine what color a gem's outfit and insignia are upon spawn.
+
+### Wings
+A few things have to be added for your gem to have wings. Your gem will need a WingLayer in their renderer, as well as a few other methods, for example, `hasWings()`, should return true. The `requiresHydrationToFly()` method indicates whether your gem should lose its wings in the nether. `generateWingVariant()` should also be overriden and used the same way as `generateHairVariant()`, or `generateOutfitVariant()`. Your gem will now need to have a wing palette, (named `wing.png`), and different wing textures for each variant. 
 
 ### Gem Placements
 The `gemPlacements()` method takes in a list of objects defined by the GemPlacements Class, each one represents an integer that is used to get the correct texture for the gem placement, for example `new GemPlacements[]{GemPlacements.TOP_OF_HEAD, GemPlacements.BACK};` would have a gem that can have gems on its head or its back
@@ -116,16 +119,11 @@ Hardness is the amount of extra damage required to crack or shatter a gem, for e
 ### Exit Hole Size
 the `exitHoleSize()` method defines how many blocks tall the gem's exit hole should be, if a gem can not be injected, return 0;
 
-### Wings
-A few things have to be added for your gem to have wings. Your gem will need a WingLayer in their renderer, as well as a few other methods, for example, `hasWings()`, should return true. The `requiresHydrationToFly()` method indicates whether your gem should lose its wings in the nether. `generateWingVariant()` should also be overriden and used the same way as `generateHairVariant()`, or `generateOutfitVariant()`. Your gem will now need to have a wing palette, (named `wing.png`), and different wing textures for each variant. 
-
 ### Non Varying Gem Specific Methods
 The `getColor()` method is used to determine the color of the shards that drop from a gem when shattered, for example, returning 0 would produce white shards.
 
 ### EntityVaryingGem Specific Methods
 The `NeglectedColors()` method defines what colours your gem does not come in, for example, spodumes is `return new int[]{0,2,3,5,6,7,8,9,12,14,15,16,17};` as it only comes in the 4 colours not listed there, 16 and 17 are for prismatic gems.
-
-The `UsesUniqueNames()` method defines whether the `NameFromColor()` method should be used, or if the gems should just be called 'Pink Pearl', 'Blue Pearl' etc.
 
 The `NameFromColor()` method defines what each gem is called depending on the colour, for example, spodumes is 
 `switch(i){
@@ -144,7 +142,7 @@ The `NameFromColor()` method defines what each gem is called depending on the co
 The `HasSkinColorVariant()` method should be set to true if your gem is an EntityVaryingGem.
 
 ### Registry
-Gems should be registered as normal entities, and then, in a new method in your `ModEntities` class, `setAddonGems()`, add `AddonHandler.ENTITY_ADDON_ENTITY_REGISTRIES.put("test", EntityTest.class);` and `AddonHandler.ADDON_ENTITY_REGISTRIES.put("test", EntityTest.class);` for each gem, where `"test"` is the gems name, and `EntityTest.class` is the gems class.
+Gems should be registered as normal entities, and then, in a new method in your `ModEntities` class, `setAddonGems()`, add `AddonHandler.ENTITY_ADDON_ENTITY_REGISTRIES.put("test", ModEntities.class);` for each gem, where `"test"` is the gems name, and `ModEntities.class` is the entity registry class. You will also need to add `AddonHandler.ADDON_ENTITY_REGISTRIES.put("modid", ModEntities.class);`, where `modid` is your mod id and `ModEntities.class` is the entity registry class.
 
 ## Gem Items
 Gem items in gempire require 2 things, a registry, and a model registry. 
@@ -236,7 +234,7 @@ Violent abilities are used as a marker to determine utility vs attack abilities.
 IViolentAbility has no methods that you are required to add to your ability class.
 
 ### Registry
-To register an ability, it needs to be added to the `abilities` list, located in ModAbilities. Make a new method that adds your ability to that list (`abilities.add(new AbilityZilch());` for example) and run that method in the `FMLCommonSetupEvent` event in your addon's main class
+To register an ability, it needs to be added to the `abilities` list, located in gempire's `ModAbilities` class. Make a new method in your `ModAbilities` class that adds your ability to that list (`abilities.add(new AbilityZilch());` for example) and run that method in the `FMLCommonSetupEvent` event in your addon's main class.
 
 ## Injection & Cruxes
 There are two things that need to be registered for your gem to be injectable, the cruxes, and the lists.
